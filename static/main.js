@@ -1,5 +1,6 @@
 const form = document.getElementById("giftForm")
 const giftsContainer = document.getElementById("gifts");
+const searchBar = document.getElementById("searchBar");
 
 async function loadGifts() {
     const response = await fetch('/gifts');
@@ -9,6 +10,7 @@ async function loadGifts() {
     gifts.forEach(gift => {
         const item = document.createElement("p");
         item.textContent = `Gift for ${gift.name}: ${gift.gift}`;
+        item.id = gift.name;
         giftsContainer.appendChild(item);
     });
 }
@@ -29,5 +31,17 @@ form.addEventListener("submit", async (event) => {
     form.reset();
     await loadGifts(); 
 });
+
+function searchGifts() {
+    const filter = searchBar.value.toUpperCase();
+    const elements = giftsContainer.getElementsByTagName("p");
+
+    for(let i = 0; i < elements.length; i++) {
+        if(elements[i].id.toUpperCase().indexOf(filter) > -1)
+            elements[i].style.display = "";
+        else
+            elements[i].style.display = "none";
+    }
+}
 
 loadGifts();
